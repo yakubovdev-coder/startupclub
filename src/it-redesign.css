@@ -30,3 +30,12 @@
 @media(max-width:1050px){.manifesto{grid-template-columns:30px minmax(0,1.3fr) minmax(235px,.75fr)}}
 @media(max-width:820px){.manifesto{grid-template-columns:minmax(0,1fr);width:calc(100% - 36px)}.manifesto>*{grid-column:1!important}.manifesto>div:nth-child(2){max-width:620px}.manifesto-graphic{width:100%}.admin-topbar{padding-inline:12px;gap:9px}.breadcrumbs span:first-child,.breadcrumbs span:nth-child(2){display:none}.admin-user{max-width:38px;flex:none}.admin-user>span:not(.admin-avatar),.admin-user>svg{display:none}.admin-avatar{flex:none}.admin-menu-toggle{display:flex}}
 @media(max-width:640px){.manifesto{width:calc(100% - 22px);padding:32px 19px}.manifesto h2{max-width:18ch;font-size:clamp(30px,8vw,37px)}.admin-topbar{height:58px}.breadcrumbs{font-size:10px}.admin-page{min-width:0}}
+/* Give the manifesto copy its own stable column instead of letting text shrink beside its artwork. */
+.manifesto{grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);column-gap:clamp(28px,5vw,64px)}
+.manifesto-mark{position:absolute;top:44px;left:clamp(24px,4vw,58px);z-index:1}
+.manifesto>div:nth-child(2){grid-column:1;width:100%;max-width:620px;min-width:0}
+.manifesto>div:nth-child(2)>h2,.manifesto>div:nth-child(2)>p,.manifesto>div:nth-child(2)>a{display:block;width:100%;min-width:0;box-sizing:border-box}
+.manifesto>div:nth-child(2)>p{max-width:54ch;white-space:normal;overflow-wrap:normal;word-break:normal}
+.manifesto-graphic{grid-column:2;grid-row:1;align-self:center}
+@media(max-width:1050px){.manifesto{grid-template-columns:minmax(0,1.1fr) minmax(270px,.8fr);column-gap:28px}}
+@media(max-width:820px){.manifesto{grid-template-columns:minmax(0,1fr)}.manifesto-mark{position:static;grid-column:1}.manifesto>div:nth-child(2){grid-column:1;grid-row:auto;width:100%;max-width:620px}.manifesto-graphic{grid-column:1;grid-row:auto}}
